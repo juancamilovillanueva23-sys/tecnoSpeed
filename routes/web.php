@@ -1,11 +1,10 @@
 <?php
 
+use App\Http\Controllers\DetalleCarritoController;
+use App\Http\Controllers\FormularioController;
+use App\Http\Controllers\ProductoController;
 use App\Http\Middleware\EnsureTeamMembership;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\ProductoController;
-use App\Http\Controllers\FormularioController;
-
-
 
 // Ruta de Inicio
 Route::view('/', 'inicio')->name('home');
@@ -20,12 +19,18 @@ Route::get('/audifono', [ProductoController::class, 'audifonos_productos'])->nam
 Route::get('/accesorio', [ProductoController::class, 'accesorio_productos'])->name('accesorio');
 Route::get('/parlante', [ProductoController::class, 'parlante_productos'])->name('parlante');
 Route::get('/cargador', [ProductoController::class, 'cargador_productos'])->name('cargador');
-//ruta para los filtros
+// ruta para los filtros
 Route::get('/productos', [ProductoController::class, 'index'])->name('productos.index');
 // Ruta para mostrar el detalle de un producto específico
 Route::get('/producto/{id}', [ProductoController::class, 'ver_mas'])->name('ver_mas');
 // Ruta de Búsqueda
 Route::get('/buscar', [ProductoController::class, 'buscar'])->name('busqueda');
+
+// Carrito de compras
+Route::get('/carrito', [DetalleCarritoController::class, 'index'])->name('carrito.index');
+Route::post('/carrito/{id}', [DetalleCarritoController::class, 'agregar'])->name('carrito.agregar');
+Route::put('/carrito/{id}', [DetalleCarritoController::class, 'actualizar'])->name('carrito.actualizar');
+Route::delete('/carrito/{id}', [DetalleCarritoController::class, 'eliminar'])->name('carrito.eliminar');
 
 // Autenticación y Dashboard
 Route::prefix('{current_team}')

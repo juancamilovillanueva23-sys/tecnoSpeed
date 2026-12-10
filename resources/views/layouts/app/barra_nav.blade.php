@@ -22,9 +22,13 @@
                 </a>
 
                 <!-- Botón de Carrito -->
-                <a href="#" class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 text-blue-700 hover:bg-blue-600 hover:text-white transition-all duration-200 shadow-sm relative" title="Carrito">
+                <button id="cart-open" type="button" aria-controls="cart-drawer" aria-expanded="{{ session('cart_open') || request()->routeIs('carrito.index') ? 'true' : 'false' }}" class="w-10 h-10 flex items-center justify-center rounded-full bg-gray-100 text-blue-700 hover:bg-blue-600 hover:text-white transition-all duration-200 shadow-sm relative" title="Carrito">
                     <i class="fa-solid fa-cart-shopping text-lg"></i>
-                </a>
+                    @php($cantidadCarrito = array_sum(session('carrito', [])))
+                    @if($cantidadCarrito > 0)
+                        <span class="absolute -top-1 -right-1 min-w-5 h-5 px-1 rounded-full bg-red-600 text-white text-xs font-bold flex items-center justify-center">{{ $cantidadCarrito }}</span>
+                    @endif
+                </button>
 
                 <!-- Botón de Inicio de Sesión -->
                 <a href="{{ route('login') }}" class="flex items-center gap-2 bg-blue-50 text-blue-800 border border-blue-200 rounded-full px-5 py-2 hover:bg-blue-700 hover:text-white hover:border-transparent transition-all duration-200 font-medium text-sm shadow-sm">
@@ -99,6 +103,8 @@
             </div>
         </nav>
     </header>
+
+    @include('components.carrito-panel')
 
 </body>
 </html>

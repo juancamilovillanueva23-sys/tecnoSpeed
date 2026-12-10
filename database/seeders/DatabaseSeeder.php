@@ -12,8 +12,9 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         $this->call([
-            StockSeeder::class,    // Se ejecuta primero para crear los registros de stock
-            ProductoSeeder::class, // Se ejecuta después para asociar los productos
+            StockSeeder::class,
+            ProductoSeeder::class,
+            especificaciones_tecnicasSeeder::class,
         ]);
     }
 }

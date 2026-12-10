@@ -9,11 +9,10 @@ return new class extends Migration
     /**
      * Run the migrations.
      */
-    
     public function up(): void
     {
         Schema::disableForeignKeyConstraints();
-        
+
         Schema::create('producto', function (Blueprint $table) {
             $table->integer('id_producto')->primary();
             $table->integer('id__stock');
@@ -21,7 +20,7 @@ return new class extends Migration
             $table->text('descripcion');
             $table->decimal('valor_pro', 8, 2);
             $table->integer('marca');
-            $table->integer('id_imagen');
+            $table->string('id_imagen', 255);
             $table->integer('id_categoria');
             $table->integer('id_cupon');
         });

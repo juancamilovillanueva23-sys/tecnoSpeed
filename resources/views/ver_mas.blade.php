@@ -57,12 +57,18 @@
 
                     <!-- Botón de Añadir al Carrito -->
                     <div class="flex gap-4">
-                        <button class="w-full bg-blue-600 hover:bg-blue-700 text-white font-extrabold py-3 px-6 rounded-2xl shadow-md transition duration-200 text-lg uppercase tracking-wider flex items-center justify-center gap-2">
-                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 100 4 2 2 0 000-4z"></path>
-                            </svg>
-                            Agregar al carrito
-                        </button>
+                        <form action="{{ route('carrito.agregar', $producto->id_producto) }}" method="POST" class="w-full flex flex-col sm:flex-row gap-3">
+                            @csrf
+                            <label for="cantidad-compra-{{ $producto->id_producto }}" class="sr-only">Cantidad</label>
+                            <input id="cantidad-compra-{{ $producto->id_producto }}" name="cantidad" type="number" min="1" max="99" value="1" required
+                                class="w-full sm:w-24 rounded-lg border border-slate-300 px-3 py-3 text-center text-slate-900 focus:border-blue-600 focus:outline-none focus:ring-2 focus:ring-blue-200">
+                            <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-extrabold py-3 px-6 rounded-lg shadow-md transition duration-200 text-lg uppercase tracking-wider flex items-center justify-center gap-2">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 100 4 2 2 0 000-4z"></path>
+                                </svg>
+                                Agregar al carrito
+                            </button>
+                        </form>
                     </div>
                 </div>
             </div>

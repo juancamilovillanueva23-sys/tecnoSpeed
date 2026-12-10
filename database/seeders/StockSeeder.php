@@ -13,14 +13,13 @@ class StockSeeder extends Seeder
 
         for ($i = 1; $i <= 20; $i++) {
             $stocks[] = [
-                'id_stock'        => $i,
+                'id_stock' => $i,
                 'pro_disponibles' => 50,
-                'pro_apartados'   => 0,
-                'pro_devueltos'   => 0,
+                'pro_apartados' => 0,
+                'pro_devueltos' => 0,
             ];
         }
 
-        // Usamos 'stock' en minúsculas igual que en la migración
-        DB::table('stock')->insert($stocks);
+        DB::table('stock')->insertOrIgnore($stocks);
     }
 }
