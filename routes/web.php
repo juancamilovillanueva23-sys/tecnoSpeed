@@ -10,8 +10,8 @@ use Illuminate\Support\Facades\Route;
 Route::view('/', 'inicio')->name('home');
 
 // Formularios
-Route::get('/formulario', [FormularioController::class, 'mostrarFormulario']);
-Route::post('/formulario', [FormularioController::class, 'procesarFormulario']);
+Route::get('/formulario', [FormularioController::class, 'mostrarFormulario'])->name('formulario.index');
+Route::post('/formulario', [FormularioController::class, 'procesarFormulario'])->name('formulario.procesar');
 
 // Productos por categoría
 Route::get('/celulares', [ProductoController::class, 'celular_productos'])->name('celulares');
@@ -19,10 +19,13 @@ Route::get('/audifono', [ProductoController::class, 'audifonos_productos'])->nam
 Route::get('/accesorio', [ProductoController::class, 'accesorio_productos'])->name('accesorio');
 Route::get('/parlante', [ProductoController::class, 'parlante_productos'])->name('parlante');
 Route::get('/cargador', [ProductoController::class, 'cargador_productos'])->name('cargador');
-// ruta para los filtros
+
+// Ruta para los filtros
 Route::get('/productos', [ProductoController::class, 'index'])->name('productos.index');
+
 // Ruta para mostrar el detalle de un producto específico
 Route::get('/producto/{id}', [ProductoController::class, 'ver_mas'])->name('ver_mas');
+
 // Ruta de Búsqueda
 Route::get('/buscar', [ProductoController::class, 'buscar'])->name('busqueda');
 

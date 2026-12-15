@@ -1,6 +1,7 @@
 <x-layouts::app.barra_nav :title="__('accesorios')">
 </x-layouts::app.barra_nav>
 
+
 <body class="bg-gray-100">
     <div class="px-4 py-6">
 
@@ -64,5 +65,8 @@
 
         </div>
     </div>
+    
 </body>
+<x-layouts::app.footer :title="__('footer')">
+</x-layouts::app.barra_nav>
 </html>

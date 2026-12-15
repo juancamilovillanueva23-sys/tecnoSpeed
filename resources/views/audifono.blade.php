@@ -63,4 +63,6 @@
         </div>
     </div>
 </body>
+<x-layouts::app.footer :title="__('footer')">
+</x-layouts::app.barra_nav>
 </html>
